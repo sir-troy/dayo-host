@@ -1,0 +1,330 @@
+/* Dayo capstone, restored and enhanced by useful-indeed.
+   Loaded first on every page, so each page's own CSS still wins where it sets something. */
+
+:root {
+  --dayo-teal: #12a39d;
+  --dayo-teal-dark: #0c7a76;
+  --dayo-teal-soft: #e3f6f4;
+  --dayo-ink: #13343a;
+  --dayo-muted: #5b7378;
+  --dayo-radius: 16px;
+  --dayo-shadow: 0 18px 50px rgba(9, 52, 58, .18);
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: #bdeee9; color: #08383d; }
+:focus-visible { outline: 3px solid #6fd8cf; outline-offset: 2px; }
+body.dayo-lock { overflow: hidden; }
+
+/* ---------- capstone notice ---------- */
+.dayo-notice { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; padding: 18px; font-family: 'Poppins', system-ui, sans-serif; color: var(--dayo-ink); }
+.dayo-notice.is-open { display: flex; }
+.dayo-notice-backdrop { position: absolute; inset: 0; background: rgba(5, 30, 34, .62); backdrop-filter: blur(4px); animation: dayo-fade .25s ease; }
+.dayo-notice-card { position: relative; width: min(560px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #fff; border-radius: 22px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35); padding: 28px 28px 20px; animation: dayo-pop .32s cubic-bezier(.2, .9, .3, 1.2); text-align: left; }
+.dayo-notice-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 7px; border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, #12a39d, #5ad7cc, #f6c453); }
+.dayo-notice-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #f1f6f6; color: #35575c; cursor: pointer; display: grid; place-items: center; }
+.dayo-notice-x:hover { background: #e2eeee; }
+.dayo-notice-head { display: flex; align-items: center; gap: 14px; margin: 4px 40px 12px 0; }
+.dayo-notice-logo { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+.dayo-notice-kicker { margin: 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dayo-teal-dark); font-weight: 600; }
+.dayo-notice h2 { margin: 2px 0 0; font-size: 1.45rem; line-height: 1.2; color: var(--dayo-ink); font-weight: 700; font-family: 'Poppins', sans-serif; text-transform: none; }
+.dayo-notice-lead { margin: 6px 0 14px; font-size: .97rem; line-height: 1.6; color: #2c4a4f; }
+.dayo-notice-flags { display: grid; gap: 8px; margin-bottom: 14px; }
+.dayo-notice-flags div { background: var(--dayo-teal-soft); border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.5; color: #24464b; border-left: 4px solid var(--dayo-teal); }
+.dayo-notice-flags div:nth-child(2) { background: #fff6e3; border-left-color: #e8a922; }
+.dayo-notice-accounts { border: 1px solid #dceceb; border-radius: 12px; padding: 0 12px; margin-bottom: 16px; }
+.dayo-notice-accounts summary { cursor: pointer; padding: 11px 0; font-size: .88rem; font-weight: 600; color: var(--dayo-teal-dark); list-style: none; }
+.dayo-notice-accounts summary::-webkit-details-marker { display: none; }
+.dayo-notice-accounts summary::before { content: '+'; display: inline-block; width: 1.2em; font-weight: 700; }
+.dayo-notice-accounts[open] summary::before { content: '\2013'; }
+.dayo-notice-accounts ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.dayo-notice-accounts li { display: grid; grid-template-columns: 120px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px dashed #dceceb; font-size: .8rem; }
+.dayo-acc-role { font-weight: 600; color: var(--dayo-ink); }
+.dayo-acc-cred { color: #47656a; }
+.dayo-acc-go { font-weight: 600; color: var(--dayo-teal-dark) !important; text-decoration: none; padding: 4px 10px; border-radius: 99px; background: var(--dayo-teal-soft); }
+.dayo-notice-small { font-size: .76rem; color: var(--dayo-muted); margin: 4px 0 10px; line-height: 1.5; }
+.dayo-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dayo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 99px; padding: 11px 22px; font: 600 .92rem 'Poppins', sans-serif;
+  cursor: pointer; border: 2px solid transparent; text-decoration: none !important; transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
+.dayo-btn-primary { background: linear-gradient(135deg, #14b1aa, #0c8580); color: #fff !important; box-shadow: 0 8px 22px rgba(18, 163, 157, .35); }
+.dayo-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(18, 163, 157, .42); }
+.dayo-btn-primary:disabled { opacity: .7; cursor: progress; transform: none; }
+.dayo-btn-ghost { background: #fff; color: #7a4b00 !important; border-color: #f0d59a; }
+.dayo-btn-ghost:hover { background: #fff8e8; }
+.dayo-notice-credit { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #edf3f3; font-size: .78rem; color: var(--dayo-muted); text-align: center; }
+.dayo-notice-credit a, .dayo-credit a { color: var(--dayo-teal-dark); font-weight: 600; text-decoration: none; }
+.dayo-notice-credit a:hover, .dayo-credit a:hover { text-decoration: underline; }
+@keyframes dayo-fade { from { opacity: 0; } }
+@keyframes dayo-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+/* floating chip that reopens the notice */
+.dayo-chip { position: fixed; left: 14px; bottom: 14px; z-index: 2147482000; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 11px;
+  border-radius: 99px; border: 1px solid rgba(255, 255, 255, .5); background: rgba(12, 82, 88, .88); color: #fff; font: 600 .75rem 'Poppins', sans-serif;
+  letter-spacing: .02em; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .22); backdrop-filter: blur(6px); transition: transform .15s ease, background .2s; }
+.dayo-chip:hover { transform: translateY(-2px); background: rgba(12, 110, 116, .95); }
+body.dayo-staff .dayo-chip { left: auto; right: 14px; }
+
+/* credit line */
+.dayo-credit { font: 400 .78rem/1.6 'Poppins', sans-serif; text-align: center; padding: 14px 18px 64px; color: #5d7a7e; background: #f3f9f9; }
+.dayo-credit.in-footer { background: transparent; color: #9bb5b8; padding: 16px 18px 64px; border-top: 1px solid rgba(255, 255, 255, .08); margin-top: 10px; }
+.dayo-credit.in-footer a { color: #5fe0d6; }
+.dayo-credit-by { white-space: nowrap; }
+
+/* demo payment */
+.dayo-demo-pay { margin: 14px auto 6px; text-align: center; }
+.dayo-demo-pay .dayo-btn { width: 100%; max-width: 320px; padding: 13px 22px; }
+.dayo-demo-pay p { margin: 8px auto 4px; max-width: 320px; font-size: .74rem; line-height: 1.45; color: #6a8387; }
+
+/* tables and images */
+.dayo-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+img.dayo-img-missing { object-fit: cover; background: #e6f6f5; }
+.dayo-icon-dot { font-size: .45em !important; vertical-align: middle; opacity: .55; }
+
+/* ---------- gentle polish on the public site ---------- */
+body:not(.dayo-staff) .book-btn, body:not(.dayo-staff) .view-btn, body:not(.dayo-staff) button, body:not(.dayo-staff) input[type=submit] { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, filter .2s; }
+body:not(.dayo-staff) .book-btn:hover, body:not(.dayo-staff) input[type=submit]:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.main-box { transition: transform .2s ease, box-shadow .25s ease !important; }
+.main-box:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(9, 52, 58, .14) !important; }
+.picture-box img, .featured-post img, .popular-post img { transition: transform .4s ease; }
+.picture-box { overflow: hidden; border-radius: 14px; }
+.picture-box:hover img { transform: scale(1.03); }
+input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select, textarea { transition: border-color .2s, box-shadow .2s; }
+input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):focus, select:focus, textarea:focus { border-color: #43c7bd; box-shadow: 0 0 0 3px rgba(67, 199, 189, .22); outline: none; }
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 760px) {
+  body:not(.dayo-staff) img { max-width: 100%; height: auto; }
+  body:not(.dayo-staff) video { max-width: 100%; }
+
+  /* footer */
+  .footer-content { width: 92% !important; }
+  .newsletter-container { flex-direction: column; align-items: stretch !important; gap: 14px; }
+  .newsletter-wrapper { width: 100% !important; flex-wrap: wrap; gap: 8px; }
+  .newsletter { display: flex; width: 100%; gap: 6px; }
+  .newsletter-email { flex: 1; min-width: 0; }
+  .social-media-icons { justify-content: center; }
+  .footer-wrapper { flex-wrap: wrap; gap: 18px 10px; }
+  .footer-wrapper > div { flex: 1 1 42%; min-width: 140px; }
+
+  /* hero banners with video */
+  .hero-section { overflow: hidden; }
+  .hero-section video, .hotel-video { width: 100% !important; min-width: 100% !important; height: 46vh !important; object-fit: cover; }
+  .headline { width: 92% !important; left: 4% !important; margin-left: 0 !important; transform: none !important; }
+  .headline h1 { font-size: clamp(1.5rem, 7.5vw, 2.3rem) !important; line-height: 1.15 !important; }
+
+  /* listing pages: one card per row */
+  .main-content, .main-container, .main-container2 { width: 92% !important; }
+  .box-container { display: block !important; }
+  .main-box { width: 100% !important; max-width: 100% !important; display: flex !important; flex-direction: column !important; height: auto !important; padding: 12px !important; box-sizing: border-box; }
+  .main-box > * { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .picture-box img { width: 100% !important; height: 210px !important; object-fit: cover; padding: 0 !important; border-radius: 12px; }
+  .main-box .middle, .main-box .right { padding: 8px 4px !important; }
+  #tour-name { width: 100% !important; font-size: 1.15rem !important; }
+  .descriptions { font-size: .88rem !important; }
+
+  /* detail pages: description, then booking form */
+  .middle-content-container { flex-direction: column !important; }
+  .left-container, .right-container { width: 100% !important; padding: 0 !important; }
+  .travel-form-wrapper, .right-card, .right-column { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding-left: 0 !important; }
+  .right-img { width: 100% !important; }
+  .slideshow-container img { width: 100% !important; height: 240px !important; object-fit: cover; }
+
+  /* choose a booking type */
+  .main-card-wrapper { width: 100% !important; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .main-card-wrapper > * { max-width: 100% !important; }
+
+  /* blog */
+  .blog-wrapper { flex-wrap: wrap; justify-content: center; grid-template-columns: 1fr !important; }
+  .featured-post-container { display: flex !important; flex-direction: column !important; }
+  .most-popular-wrapper, .most-popular-box, .most-popular-box2 { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+  .most-popular-post-wrapper { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px; width: 100% !important; }
+  .popular-post, .popular-details { width: auto !important; }
+  .blog { width: 100% !important; max-width: 100% !important; }
+  .featured-post-wrapper { flex-direction: column !important; }
+  .featured-post-left, .featured-post-right { width: 100% !important; }
+  .featured-post { flex-direction: column !important; }
+  .featured-details { width: 100% !important; }
+  .view-main-wrapper { flex-direction: column !important; }
+  .view-left, .view-right { width: 100% !important; }
+  .view-img { width: 100% !important; height: auto !important; }
+
+  /* forms on side pages (cancel, comment, forgot) */
+  .custom-select, .custom-select select { width: 100% !important; max-width: 100% !important; }
+  .main-content-card { width: 94% !important; max-width: 100% !important; }
+  .book-navbar .back-btn-wrapper { width: auto !important; }
+
+  /* book type cards, inputs on small forms, virtual tour grid */
+  .main-card-wrapper .card-wrapper { grid-template-columns: 1fr !important; justify-items: center; }
+  .main-card-wrapper .card { max-width: 100% !important; }
+  .main-content-details input, .main-content-details textarea, #alias-input { max-width: 100% !important; box-sizing: border-box; }
+  .apologize-description b, .apologize-description { overflow-wrap: anywhere; }
+  .card-container { width: 100% !important; grid-template-columns: 1fr !important; }
+  .card-container .card { width: 100% !important; }
+  .card-container > * { max-width: 100% !important; }
+  .testimonial-wrapper, .testimonial-body .p-4 { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+
+  /* side pages (about, careers, gift cards, terms...) */
+  .about-company-container, .about-company-container-terms, .main-company-content, .main-company-content2 { width: 92% !important; max-width: 100% !important; }
+  .about-company-container h2, .about-company-container-terms h2 { font-size: 1.35rem !important; }
+  body:not(.dayo-staff) h1, body:not(.dayo-staff) h2, body:not(.dayo-staff) h3, body:not(.dayo-staff) p, body:not(.dayo-staff) a { overflow-wrap: break-word; }
+
+  /* landing page 3D carousel */
+  #slideshow .entire-content { transform: scale(.62); transform-origin: center top; margin-bottom: -90px; }
+}
+
+@media (max-width: 760px) {
+  body.dayo-staff .dayo-chip span { display: none; }
+  body.dayo-staff .dayo-chip { padding: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .dayo-notice-card, .dayo-notice-backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* phone navbar: same behaviour on every page, whatever each page's CSS says */
+@media (max-width: 711px) {
+  .nav-container .navbar { width: 94% !important; max-width: 94% !important; }
+  .nav-container .nav { min-width: 0 !important; width: 100% !important; justify-content: space-between; }
+  .nav-container .navigations > .ul, .nav-container .call-to-action, .nav-container .ul { display: none !important; }
+  .nav-container .navigations { display: flex !important; justify-content: flex-end; width: auto !important; }
+  .nav-container #menu { display: block !important; font-size: 1.8rem; color: #12a39d; cursor: pointer; padding: 6px; }
+}
+
+/* static demo toast */
+.dayo-toast { position: fixed; left: 50%; bottom: 70px; transform: translate(-50%, 20px); opacity: 0; z-index: 2147483001; background: #13343a; color: #fff;
+  font: 500 .85rem 'Poppins', sans-serif; padding: 11px 18px; border-radius: 99px; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: all .3s ease; }
+.dayo-toast.is-in { opacity: 1; transform: translate(-50%, 0); }
+
+/* =====================================================================
+   2026 refresh for the customer-facing site (same teal brand, more polish)
+   ===================================================================== */
+.dayo-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2147482500; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #12a39d, #5ad7cc, #f6c453); pointer-events: none; }
+.dayo-top { position: fixed; right: 16px; bottom: 16px; z-index: 2147482000; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #fff; color: #0c7a76; box-shadow: 0 10px 28px rgba(9, 52, 58, .22); display: grid; place-items: center;
+  opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.dayo-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.dayo-top:hover { background: #e3f6f4; }
+.nav-container { transition: box-shadow .3s ease, background-color .3s ease, backdrop-filter .3s; }
+.nav-container.dayo-scrolled { box-shadow: 0 8px 26px rgba(9, 52, 58, .12); backdrop-filter: blur(8px); }
+
+.dayo-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.dayo-reveal.dayo-in { opacity: 1; transform: none; }
+
+/* hero life */
+body:not(.dayo-staff) .hero-section video, body:not(.dayo-staff) .hotel-video { animation: dayo-kenburns 22s ease-in-out infinite alternate; }
+@keyframes dayo-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.headline h1 { animation: dayo-rise .9s cubic-bezier(.2, .8, .2, 1) both; text-shadow: 0 6px 30px rgba(0, 0, 0, .25); }
+.headline h1 + h1 { animation-delay: .15s; }
+@keyframes dayo-rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* listing toolbar */
+.dayo-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 6px auto 26px; padding: 14px 16px; border-radius: 18px;
+  background: #fff; box-shadow: 0 10px 30px rgba(9, 52, 58, .08); border: 1px solid #e3efee; position: sticky; top: 74px; z-index: 50; max-width: 990px; box-sizing: border-box; }
+.dayo-search { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; background: #f2f8f8; border-radius: 99px; padding: 0 14px; color: #5b7378; }
+.dayo-search input { flex: 1; border: 0 !important; background: transparent; padding: 11px 0; font: 400 .92rem 'Poppins', sans-serif; outline: none; box-shadow: none !important; min-width: 0; }
+.dayo-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.dayo-chips button { border: 1px solid #d5e8e6; background: #fff; color: #2d5156; border-radius: 99px; padding: 8px 14px; font: 500 .82rem 'Poppins', sans-serif; cursor: pointer; }
+.dayo-chips button.is-on { background: #12a39d; border-color: #12a39d; color: #fff; }
+.dayo-wc { display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 99px; background: rgba(0, 0, 0, .08); font-size: .75rem; text-align: center; }
+.dayo-sort { font: 500 .82rem 'Poppins', sans-serif; color: #47656a; display: flex; align-items: center; gap: 6px; }
+.dayo-sort select { border: 1px solid #d5e8e6; border-radius: 10px; padding: 7px 10px; font: 500 .82rem 'Poppins', sans-serif; background: #fff; }
+.dayo-count { margin: 0 0 0 auto; font: 500 .8rem 'Poppins', sans-serif; color: #7a9195; }
+.dayo-empty { text-align: center; color: #6a8387; font: 400 .95rem 'Poppins', sans-serif; padding: 40px 0; }
+
+/* wishlist heart and New ribbon */
+.dayo-heart { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; z-index: 3;
+  background: rgba(255, 255, 255, .92); color: #c9d6d8; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0, 0, 0, .16); transition: color .2s, transform .2s; }
+.dayo-heart:hover { transform: scale(1.08); }
+.dayo-heart.is-on { color: #ef4f6b; }
+.dayo-heart.pop { animation: dayo-pop-heart .35s ease; }
+@keyframes dayo-pop-heart { 50% { transform: scale(1.3); } }
+.dayo-ribbon { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 5px 12px; border-radius: 99px; font: 700 .72rem 'Poppins', sans-serif; letter-spacing: .08em;
+  text-transform: uppercase; color: #3a2a00; background: linear-gradient(135deg, #ffd56b, #f6b93b); box-shadow: 0 6px 16px rgba(246, 185, 59, .45); }
+.dayo-ribbon-inline { position: static; display: inline-block; vertical-align: middle; margin-left: 10px; }
+
+/* landing: new in SJDM */
+.dayo-new { max-width: 1180px; margin: 70px auto 40px; padding: 0 5%; font-family: 'Poppins', sans-serif; }
+.dayo-new-head { text-align: center; margin-bottom: 26px; }
+.dayo-kicker { margin: 0; color: #0c7a76; font: 600 .75rem 'Poppins', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.dayo-new-head h2 { margin: 6px 0 8px; font-size: clamp(1.6rem, 3.4vw, 2.3rem); color: #13343a; }
+.dayo-new-head p { margin: 0 auto; max-width: 560px; color: #5b7378; }
+.dayo-new-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 18px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; }
+.dayo-new-card { scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #fff; text-decoration: none !important;
+  box-shadow: 0 12px 30px rgba(9, 52, 58, .1); transition: transform .25s ease, box-shadow .25s ease; color: inherit; }
+.dayo-new-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(9, 52, 58, .16); }
+.dayo-new-img { position: relative; height: 150px; background-size: cover; background-position: center; }
+.dayo-new-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.dayo-new-body b { color: #13343a; font-size: 1rem; }
+.dayo-new-body span { color: #5b7378; font-size: .84rem; line-height: 1.45; }
+.dayo-new-body em { font-style: normal; color: #0c7a76; font-weight: 600; font-size: .82rem; margin-top: 4px; }
+.dayo-new-note { text-align: center; margin: 10px auto 0; max-width: 620px; font-size: .82rem; color: #6a8387; background: #f2f8f8; border-radius: 12px; padding: 10px 14px; }
+
+/* booking summary and success: elegant label/value rows */
+body:not(.dayo-staff) .success-book-details2, body:not(.dayo-staff) .book4-wrapper, body:not(.dayo-staff) .book4-details { border-radius: 18px; }
+.lcode-wrapper.dayo-row { display: grid; grid-template-columns: minmax(150px, 40%) 1fr; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 10px; }
+.lcode-wrapper.dayo-row:nth-child(odd) { background: #f4fafa; }
+.lcode-wrapper.dayo-row .book-success-detail { color: #47656a; font-weight: 500; }
+.lcode-wrapper.dayo-row .book-success-data { color: #13343a; font-weight: 600; }
+.success-book-details2 h2 { position: relative; padding-left: 14px; }
+.success-book-details2 h2::before { content: ''; position: absolute; left: 0; top: .25em; bottom: .25em; width: 4px; border-radius: 4px; background: linear-gradient(#12a39d, #5ad7cc); }
+.book-details-line { background: linear-gradient(90deg, transparent, #cfe6e4, transparent) !important; height: 1px !important; border: 0 !important; }
+
+/* detail pages: amenities as soft chips, sticky booking card */
+@media (min-width: 761px) {
+  body:not(.dayo-staff) .right-container .travel-form-wrapper { position: sticky; top: 90px; }
+}
+body:not(.dayo-staff) .left-container i.fas, body:not(.dayo-staff) .left-container i.far { color: #12a39d; }
+body:not(.dayo-staff) .hotel-room, body:not(.dayo-staff) .right-card { transition: transform .25s ease, box-shadow .25s ease; }
+body:not(.dayo-staff) .right-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(9, 52, 58, .14); }
+
+/* tables on the customer side */
+body:not(.dayo-staff) table { border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; }
+body:not(.dayo-staff) table th { background: #12a39d; color: #fff; font-weight: 600; }
+body:not(.dayo-staff) table tr:nth-child(even) td { background: #f4fafa; }
+
+@media (max-width: 760px) {
+  .dayo-toolbar { top: 64px; border-radius: 14px; padding: 10px; }
+  .dayo-count { margin: 0; width: 100%; }
+  .dayo-new-track { grid-auto-columns: 78%; }
+  .lcode-wrapper.dayo-row { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .dayo-reveal { opacity: 1; transform: none; } }
+
+.dayo-ui-link{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.dayo-ui-link img{width:20px;height:20px;border-radius:5px}
+.dayo-notice-credit .dayo-ui-link img{width:22px;height:22px}
+
+/* role picker in the capstone notice */
+.dayo-roles{margin:16px 0 4px}
+.dayo-roles-h{margin:0 0 10px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0c7a76}
+.dayo-roles-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dayo-role{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px;border-radius:14px;border:1px solid #dcebea;background:#fff;color:#0f2e33;text-decoration:none;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+a.dayo-role:hover,button.dayo-role:hover{border-color:#12a39d;background:#f2fbfa;transform:translateY(-1px)}
+.dayo-role:focus-visible{outline:2px solid #12a39d;outline-offset:2px}
+.dayo-role-ic{width:36px;height:36px;border-radius:11px;background:#e3f6f4;color:#0c7a76;display:grid;place-items:center;flex:none}
+.dayo-role-tx b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.92rem}
+.dayo-role-tx em{font-style:normal;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#12a39d;color:#fff}
+.dayo-role-tx em.soon{background:#eef2f2;color:#6b8a88}
+.dayo-role-tx small{display:block;font-size:.76rem;color:#5f7c7a;line-height:1.4;margin-top:2px}
+.dayo-role-tx .dayo-role-cred{color:#8a6d2b}
+.dayo-role.is-here{border-color:#12a39d;background:#f2fbfa}
+.dayo-role.is-soon{opacity:.62;cursor:default}
+.dayo-role.is-soon .dayo-role-ic{background:#eef2f2;color:#8aa3a1}
+@media (max-width:520px){.dayo-roles-g{grid-template-columns:1fr}}
+[data-theme=dark] .dayo-role{background:#0f2a2f;border-color:#1f4248;color:#e3efee}
+[data-theme=dark] .dayo-role-tx small{color:#9bbcb9}
+
+/* new brand mark in the notice */
+.dayo-notice-mark{background:none!important;padding:0!important;border-radius:14px!important;object-fit:contain}
+/* switch view button and its menu */
+.dayo-chip-role{left:auto}
+.dayo-rolepop{position:fixed;z-index:2147482001;width:min(460px,calc(100vw - 28px));background:#fff;border:1px solid #dcebea;border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(6,47,53,.28);animation:dayoPop .18s ease}
+.dayo-rolepop[hidden]{display:none}
+.dayo-rolepop .dayo-roles{margin:0}
+@keyframes dayoPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[data-theme=dark] .dayo-rolepop{background:#0b2125;border-color:#1f4248}
+@media (max-width:520px){.dayo-chip-role span{display:none}.dayo-chip-role{padding:9px}}
+.dayo-roles-g .dayo-role:last-child:nth-child(odd){grid-column:1/-1}

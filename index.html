@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c7a76">
+<title>Dayo Host | DAYO Travel and Tours</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/dayo-mark.svg">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>
+  window.DAYO_STATIC = 1; window.DAYO_ROOT = 'assets/';
+  (function () { var t = null; try { t = localStorage.getItem('dayo-theme'); } catch (e) {} document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();
+</script>
+<link rel="stylesheet" href="assets/_dayo/ui/dayo.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/desk.css">
+<link rel="stylesheet" href="css/host.css">
+</head>
+<body class="dayo-staff" data-dayo-page="landingPage/home" data-dayo-app="host">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- sign in -->
+<section class="login" id="login" hidden>
+  <div class="lg-art" aria-hidden="true">
+    <div class="lg-brand"><img src="assets/brand/dayo-mark.svg" alt=""><span><b>DAYO</b><small>Travel and Tours</small></span></div>
+    <div class="lg-copy"><span class="kick">Dayo Host portal</span><h1>Your place, <span class="script">their best weekend</span></h1><p>Manage your listings, reservations, calendar and payouts. Welcome every guest the Dayo way.</p></div>
+    <ul class="lg-points"><li>Accept requests and check guests in</li><li>Block dates and set your rates</li><li>Earn the Bida Host badge</li></ul>
+  </div>
+  <div class="lg-form">
+    <form id="loginForm" novalidate>
+      <img class="lg-mark" src="assets/brand/dayo-mark.svg" alt="">
+      <h2>Dayo Host sign in</h2>
+      <p class="muted">Use the location code, username and serial key from your host welcome email.</p>
+      <label class="fld"><span>Location code</span><input name="code" autocomplete="username" placeholder="PS_001" required></label>
+      <label class="fld"><span>Username</span><input name="user" autocomplete="off" placeholder="host" required></label>
+      <label class="fld"><span>Serial key</span><input name="serial" autocomplete="off" placeholder="DAYO-PS001" required></label>
+      <label class="fld"><span>Password</span><span class="pw"><input name="pass" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="pw-eye" aria-label="Show password" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <p class="err" id="loginErr" role="alert" hidden></p>
+      <button class="btn primary wide" type="submit">Sign in</button>
+      <button class="btn ghost wide" type="button" id="demoFill">Use the demo account</button>
+      <p class="tiny">Demo: code <b>PS_001</b>, username <b>host</b>, serial <b>DAYO-PS001</b>, password <b>dayo2022</b>.</p>
+      <p class="tiny">Not a host yet? <a href="#/apply">Become a Dayo Host</a> &middot; <a href="#" data-site>Dayo website</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- become a host (public) -->
+<section class="apply" id="applyWrap" hidden></section>
+
+<div class="desk" id="app" hidden>
+  <aside class="side" id="side" aria-label="Main">
+    <a class="brand" href="#/today"><img src="assets/brand/dayo-mark.svg" alt=""><span><b>DAYO</b><small>Dayo Host</small></span></a>
+    <nav class="snav">
+      <a href="#/today" data-nav="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+      <a href="#/reservations" data-nav="reservations"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h4"/></svg>Reservations<em class="hot" data-badge="req"></em></a>
+      <a href="#/calendar" data-nav="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+      <a href="#/listings" data-nav="listings"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Listings</a>
+      <a href="#/messages" data-nav="messages"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messages<em class="hot" data-badge="msg"></em></a>
+      <a href="#/earnings" data-nav="earnings"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Earnings</a>
+      <a href="#/reviews" data-nav="reviews"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>Reviews</a>
+      <a href="#/profile" data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile and ID</a>
+    </nav>
+    <div class="sfoot"><a href="#" data-site>Open the Dayo website</a><button type="button" id="logout">Sign out</button></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="work">
+    <header class="top">
+      <button class="burger2" type="button" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="ttl"><h1 id="pageTitle">Today</h1><span id="clock"></span></div>
+      <span class="spacer"></span>
+      <button class="tswitch" type="button" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark theme"><span class="knob"></span></button>
+      <span class="who"><span class="av" id="meAv">A</span><span><b id="meNm"></b><small id="meTier">Dayo Host</small></span></span>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="foot2">Dayo Host portal &middot; DAYO Travel and Tours &copy; 2022</footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden><div class="mbox"><button type="button" class="mx" aria-label="Close" data-mclose>&times;</button><div id="mBody"></div></div></div>
+
+<script src="js/host.js"></script>
+<script src="assets/_dayo/ui/dayo.js" defer></script>
+</body>
+</html>
